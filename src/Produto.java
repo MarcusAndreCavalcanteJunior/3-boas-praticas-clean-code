@@ -14,4 +14,11 @@ public class Produto {
         this.ativo = ativo;
     }
 
+    void ativar() {
+        this.ativo = true;
+    }
+    void desativar() {
+        this.ativo = false;
+    }
+
 }
