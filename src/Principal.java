@@ -8,19 +8,21 @@ public class Principal {
         produto.nome = "Água";
         produto.precoUnitario = 5;
 
-        carrinho.adcionarItem(produto, 4);
+        //carrinho.adcionarItem(null, 4); Só de exemplo de null
+        carrinho.adcionarItem(produto, -4);
 
-/*      produto.alterarStatus(true); e argumentos de flag eles são feios e não é uma
-boa prática pois ele complica a assinatura do metodo*/
+        Endereco endereco = new Endereco();
+        endereco.logradouro = "Rua das Amoras";
+        endereco.numero = "1000";
+        endereco.bairro = "Centro";
+        /*Nunca passar Null como argumento como mostra abaixo pois vc tera de ficar
+sempre atento para verificar se algum outro lugar esta chamando null. Crie uma
+sobrecarga como farei no metodo gerarPedido a seguir.*/
+        carrinho.gerarPedido();
 
-        produto.ativar();
-        produto.desativar();
+        System.out.println("Pedido gerado");
+
     }
 
 }
-/*O ideal é que metodos não tenham nenhuma argumento para facilitar a legibilidade
-* do código, caso seja imprecindivel ou necessario 1,2 ou 3 no máximo. Tomar cuidado
-* pois no intelij geralmente ele tem o Inlayhints que ajuda a identificar alguns
-* paramentos ou atributos. Mas outras IDE exemplo NetBeans pode não se tão amigavel e algumas coisas
-* podem não aparecer automaticamente como o Enum constant declarations e o
-* 'new'expresions' no InlayHints.*/
+/*Nunca passar Null como argumento */
